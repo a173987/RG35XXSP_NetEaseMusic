@@ -1,0 +1,13 @@
+# 文本统一 LF：.sh 和 .py 在机器上必须 LF，否则脚本起不来
+* text=auto eol=lf
+
+*.sh   text eol=lf
+*.py   text eol=lf
+*.txt  text eol=lf
+*.conf text eol=lf
+*.md   text eol=lf
+
+*.gz   binary
+*.zip  binary
+*.bmp  binary
+*.png  binary

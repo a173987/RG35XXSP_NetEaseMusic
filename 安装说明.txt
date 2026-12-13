@@ -1,0 +1,56 @@
+RG35XXSP_网易云  v1.0
+=====================
+设备：Anbernic RG35XX SP (H700)  EmuELEC 系固件
+依赖：python3 + ffplay + mpv + amixer
+
+一、部署
+  把本目录下所有内容拷到 /mnt/mmc/Roms/PORTS/
+      PORTS/
+      ├── Ncm.sh            启动入口
+      ├── Key Setup.sh      键位设置（备用，平时不需要）
+      └── ncm/
+          ├── ncm_app.py    主程序（键值已内置）
+          ├── ncm_login.py  扫码登录（START 跳过 / HOME 退出）
+          ├── ncm_keysetup.py
+          ├── jpgdec.py
+          ├── ncm_font.bin.gz / ncm_font.txt
+          └── ...
+
+二、按键（已内置实测键值，无需采集）
+  HOME        退出程序
+  SELECT      打开/关闭歌曲列表
+  十字键      主页选模块 / 歌单卡片 / 列表上下
+  X           主页进播放页；播放页进歌词页
+  A           进入模块 / 播放暂停 / 打开歌单 / 列表播放 / 确认
+  B           返回上一级
+  L1 / R1     上一首 / 下一首（并播放）
+  L2 / R2     上一页 / 下一页（歌单卡片、歌曲列表）
+  Y           刷新当前列表
+  音量 +/-    音量调节
+
+  扫码页：SELECT 刷新 / START 跳过登录 / HOME 退出
+
+三、切换账号
+  我的 → ↓ 选中「切换账号」→ A
+  保留播放器退出 → 清除 cookie/uid/liked → 回到扫码页
+
+四、界面
+  主页    2×2 卡片（棋盘格 + 圆角），底部白色播放栏
+  播放页  白底、封面、进度条、三个圆形按钮
+  歌词页  原文 + 中文翻译，当前行红色
+  我的    头像 / 昵称 / ID / 版本 / GitHub / 切换账号
+  歌单    每页 4 张卡片，L2/R2 翻页
+  列表    L1/R1 切歌，L2/R2 翻页，Y 刷新
+
+五、日志（单行命令）
+  tail -n 30 /mnt/mmc/Roms/PORTS/ncm/ncm.log
+  grep -a -E 'switch|keep_viewer|liked:|playlists:|cover:' /mnt/mmc/Roms/PORTS/ncm/ncm.log | tail -20
+
+六、故障排查
+  黑屏但日志有 hb     → ffplay 未拿到显示层
+  切换账号后黑屏      → 确认 ncm_app.py 含 keep_viewer
+  收藏为空            → grep -a 'liked:' 看 uid 与 ids
+  扫码被限制          → 用 ncm.conf 的 COOKIE，或 QRLOGIN=0
+  键位错乱            → 运行 Key Setup 重新采集
+
+GitHub: github.com/a173987
