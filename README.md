@@ -24,6 +24,12 @@
 
 ## 安装
 
+从 Release 下载 zip 的话，解压出来外面还套着一层 `ncm-port\`，**要进到这一层里面**，
+把 `Ncm.sh`、`Key Setup.sh` 和 `ncm\` 拷进 `Roms\PORTS\`。
+把整个文件夹直接丢进 `PORTS\` 是不行的——端口列表只扫 `PORTS\` 顶层，多一层就看不到。
+
+目标结构：
+
 ```
 Roms\PORTS\
 ├── Ncm.sh                入口（扫码登录 → 启动应用）
@@ -33,9 +39,11 @@ Roms\PORTS\
     ├── ncm_app.py        主程序（界面 / 播放 / 歌词）
     ├── ncm_login.py      扫码登录
     ├── ncm.conf          配置
-    ├── ncm_font.bin.gz   中文字模（7540 字）
+    ├── ncm_font.bin.gz   中文字模（7539 字）
     └── ncm_font.txt      字模索引
 ```
+
+`keys.map` 不用手动放，第一次运行 `Key Setup` 时会自动生成。
 
 ## 按键
 
@@ -113,3 +121,7 @@ WIZARD=1           # 仅首次：启用键位向导
 - 封面依赖设备上的 ffmpeg 能否解码 JPEG；失败时显示音符占位图
 - 每日推荐 / 我喜欢的需要登录态
 - 播放列表一次最多显示 7 行，暂不支持拖动进度
+
+## 许可
+
+MIT，见 [LICENSE](LICENSE)。曲库、登录和播放依赖网易云音乐官方接口，请遵守其服务条款，仅供个人学习使用。
